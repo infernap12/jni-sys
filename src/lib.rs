@@ -87,6 +87,12 @@ pub const JNI_VERSION_1_2: jint = 0x00010002;
 pub const JNI_VERSION_1_4: jint = 0x00010004;
 pub const JNI_VERSION_1_6: jint = 0x00010006;
 pub const JNI_VERSION_1_8: jint = 0x00010008;
+pub const JNI_VERSION_9: jint = 0x00090000;
+pub const JNI_VERSION_10: jint = 0x000a0000;
+pub const JNI_VERSION_19: jint = 0x00130000;
+pub const JNI_VERSION_20: jint = 0x00140000;
+pub const JNI_VERSION_21: jint = 0x00150000;
+pub const JNI_VERSION_24: jint = 0x00180000;
 
 #[repr(C)]
 #[derive(Copy)]
@@ -1408,6 +1414,12 @@ pub struct JNINativeInterface_ {
         Option<unsafe extern "system" fn(env: *mut JNIEnv, buf: jobject) -> jlong>,
     pub GetObjectRefType:
         Option<unsafe extern "system" fn(env: *mut JNIEnv, obj: jobject) -> jobjectRefType>,
+
+	pub GetModule: Option<unsafe extern "system" fn(env: *mut JNIEnv, clazz: jclass) -> jobject>,
+
+	pub IsVirtualThread: Option<unsafe extern "system" fn(env: *mut JNIEnv, obj: jobject) -> jboolean>,
+	
+	pub GetStringUTFLengthAsLong: Option<unsafe extern "system" fn(env: *mut JNIEnv, str: jstring) -> jlong>,
 }
 
 impl Clone for JNINativeInterface_ {
